@@ -6,6 +6,25 @@ Reproducible code and working papers on detecting political manipulation as a **
 
 > **Where the research stands:** see [`STATUS.md`](STATUS.md) for a dated progress map — what is done, what is reported on author-built data, what is only proposed, and the next step.
 
+## Research status — 3 December 2026
+
+The programme is a set of **pre-registered tests of whether a zero-shot detector responds to rhetorical structure or only to an explicit lexical marker**, using the false dilemma as the first device. Nothing below is a validation of the Politomorphism Engine; the full map is in [`STATUS.md`](STATUS.md).
+
+| Study | Status | Result |
+|---|---|---|
+| Leakage-controlled baseline vs transformer (PropXplain, article-disjoint) | Done, corrected in v2 | Transformer ahead at matched review budget; F1 difference at default thresholds not significant |
+| False dilemma vs LOGIC (Jin et al. 2022) | Done, 7 Nov 2026 | F1 0.895 [0.855–0.929]; fallacy-discrimination only |
+| **CoCoLoFa structural test, gpt-4o-mini** (pre-registered 11 Nov, commit `1bf76c6`) | Done, **INCONCLUSIVE** | Hard-cell balanced accuracy 0.664 [0.599–0.719] comment-weighted, 0.556 [0.464–0.652] with equal weight per writer; detection 94% with an explicit either/or marker, 55% without |
+| **CoCoLoFa structural test, three Gemini-API models** (pre-registration v10 frozen 18 Nov; run 19–23 Nov; three runs each) | Done, **all three INCONCLUSIVE** | Writer-equal hard-cell balanced accuracy: gemini-3.1-flash-lite 0.724 [0.629–0.817], gemini-3.5-flash-lite 0.681 [0.589–0.776], gemma-4-31b-it 0.621 [0.520–0.721]. The gemma verdict is **unstable** (runs 2 and 3 would read NOT SUPPORTED). The marker gap is present only for gemma (0.317 [0.133–0.487]); undetermined for the other two. One writer produced 53 of the 110 comments in the hard cell |
+| Independent human labels for the marker-free cell | Deferred | Not collected |
+| Target-domain calibration; integrated engine | Pending / proposed | Not demonstrated |
+
+**What this supports and what it does not.** None of the four models tested (three Gemini-API models and gpt-4o-mini) reached the pre-registered bar for responding to structure rather than to the marker. The claim that the programme has shown such a response stays withdrawn (see the correction round below). The result is not a finding that the models respond to the marker only: the intervals are wide, the sample is 440 comments from 49 writers, and the reference labels record the fallacy each writer was assigned, not an independent reader's judgement.
+
+**Where to find the multi-model study.** The launcher, predictions, usage logs and frozen analysis report are on the branch [`multimodel-runs`](https://github.com/politomorphism/politomorphism-defense/tree/multimodel-runs) (commits `d143a54`, `37b2267`, `90752f5`, `dee8776`); the working paper (v2) and the frozen pre-registration are in its `docs/` folder. The frozen pre-registration (v10) is also in `prereg/` on this branch, with its `FREEZE_MANIFEST.txt`.
+
+**Next step.** A second rhetorical device with a clear lexical cue is proposed to show that the method is not specific to the false dilemma; it is not pre-registered and nothing has been run.
+
 ## How to cite
 
 > Șerban, G. F. (2026). *A Leakage-Controlled Evaluation of Contextual and Lexical Models for Propaganda Classification.* Zenodo. https://doi.org/10.5281/zenodo.23884579

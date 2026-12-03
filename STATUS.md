@@ -1,6 +1,6 @@
 # Research status — where the project stands
 
-**Snapshot date:** 2026-11-16 · **Author:** Șerban, G. F. · ORCID [0009-0000-2266-3356](https://orcid.org/0009-0000-2266-3356)
+**Snapshot date:** 2026-12-03 · **Author:** Șerban, G. F. · ORCID [0009-0000-2266-3356](https://orcid.org/0009-0000-2266-3356)
 
 This file is a plain progress map: what exists as working code, what is reported
 on author-built data, what is only proposed, and what is still pending. It is an
@@ -24,6 +24,7 @@ this code.
 | Target-domain calibration (real r_k, f_k) | **Pending** — not demonstrated |
 | Integrated dynamic engine (forecasting equation) | **Proposed** in pre-registration; no validated predictive performance |
 | **Pre-registered structural-sensitivity test — false_dilemma on CoCoLoFa** (Yeh et al. 2024; pre-registered 2026-11-11, commit 1bf76c6; one run 2026-11-12) | **Done — verdict INCONCLUSIVE.** Hard-cell balanced accuracy **0.664** [95% CI 0.599–0.719] (rule: supported ≥ 0.75 with lower bound > 0.60; not supported ≤ 0.60 or lower bound ≤ 0.50). Per cell: FD with marker 0.936, FD **without** marker 0.545, non-FD with marker 0.782, non-FD without marker 0.818. Descriptive reading: the marker rarely triggers false alarms, but detection drops sharply when the marker is absent (same pattern as LOGIC, 98% vs 62%). Writer-clustered CI 0.464–0.755; supervised lexical control 0.877. Files: `benchmark/cocolofa_fd_predictions.csv` (no text), `benchmark/cocolofa_fd_report.txt` Written up 2026-11-12 as the working paper *Marker Dependence in Zero-Shot False-Dilemma Detection: A Pre-registered Test on Independent Data*: `Marker_Dependence_FalseDilemma_CoCoLoFa_EN.*`, Romanian version `Dependenta_de_Marker_Falsa_Dilema_CoCoLoFa_RO.*` |
+| **Pre-registered multi-model test — false_dilemma on CoCoLoFa, three Gemini-API models** (pre-registration v10 frozen 2026-11-18; run 1 confirmatory, 2026-11-19 to 2026-11-23, three runs each) | **Done — verdict INCONCLUSIVE for all three models** (primary outcome: writer-equal hard-cell balanced accuracy, rule: supported ≥ 0.75 with lower bound > 0.60; not supported ≤ 0.60 or upper bound < 0.75). gemini-3.1-flash-lite 0.724 [0.629–0.817]; gemini-3.5-flash-lite 0.681 [0.589–0.776]; gemma-4-31b-it 0.621 [0.520–0.721], **UNSTABLE** (runs 2 and 3: 0.582 and 0.581, NOT SUPPORTED; 9.1% and 10.2% server errors). Detection gap G (writer-equal): 0.231 [0.021–0.427] and 0.284 [0.063–0.489] undetermined; gemma 0.317 [0.133–0.487] present. gpt-4o-mini re-analysed with equal weight per writer: 0.556 [0.464–0.652], G 0.534, context only. One writer produced 53 of the 110 comments in the hard cell. Files on branch `multimodel-runs`: `benchmark/mm_report.txt`, predictions and usage logs (no comment text), and `docs/` with the working paper v2 and the frozen pre-registration |
 | Romanian-language arm | **Frozen** (2026-11-11); stays frozen until the author decides the next direction |
 | **DFA component** (`dfa/`, added 2026-11-11) — consumer-protection practices named by the EU Digital Fairness Act proposal | **Frozen** (2026-11-11). Built; lexical rules baseline on author-built dev and held-out sets (dev 24/24 in-sample, held-out 0/13 — does not generalise); gpt-4o-mini stage 1: dev detection 23/24 but false alarms 18/26, held-out 10/13 and 7/15; article refs follow the leaked draft, not yet checked against the official COM text |
 
@@ -83,17 +84,4 @@ sample, prompt, marker or decision rule changed.
 
 ## Next step
 
-Decided by the author on 2026-11-18: the multi-model run of the CoCoLoFa protocol.
-Its pre-registration is frozen as version 10 in `prereg/`
-(`Explicit-Implicit_Gap_Across_Models_Pre-registration_v10_FROZEN.*`), with the SHA-256
-of every frozen element in `prereg/FREEZE_MANIFEST.txt`. Primary outcome: writer-equal
-hard-cell balanced accuracy; secondary: the writer-equal explicit–implicit gap G (EIADG)
-and S2–S10. Arms: gemini-3.1-flash-lite, gemini-3.5-flash-lite, gemma-4-31b-it, all on
-the Gemini API free tier with thinking at minimal; gpt-4o-mini is context only.
-Launcher `benchmark/33_cocolofa_multimodel_run.py`, analysis
-`benchmark/34_cocolofa_multimodel_analysis.py`. Re-analysed with equal weight per
-writer, the published gpt-4o-mini predictions give 0.556 (writer interval 0.464–0.652)
-and G = 0.534; the published comment-weighted results and verdict stand as published.
-The other follow-up, independent human labels for the marker-free cell, stays
-deferred (Appendix A of the pre-registration; its annotation manifest is drawn).
-H1–H3, DFA, the Romanian arm, the engine components and the book stay frozen.
+The multi-model run decided on 2026-11-18 is complete (see the table above); all three verdicts are INCONCLUSIVE and none is changed by the stability runs except that the gemma verdict is marked unstable. The other follow-up, independent human labels for the marker-free cell, stays deferred (Appendix A of the pre-registration; its annotation manifest is drawn). A second rhetorical device with a clear lexical cue is proposed as a way to show the method is not specific to the false dilemma; it is not pre-registered and nothing has been run. H1–H3, DFA, the Romanian arm, the engine components and the book stay frozen.
